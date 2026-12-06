@@ -1,0 +1,11 @@
+# Workspace-only: this folder is also the CUSS workspace for FUK/DAMMIT/WTF.
+.claude/
+specs/
+
+__pycache__/
+*.egg-info/
+.venv/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/

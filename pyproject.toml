@@ -1,0 +1,38 @@
+[project]
+name = "cuss"
+version = "0.1.0"
+description = "CUSS (Core Unified Studio System): shared plumbing for FUK, DAMMIT and WTF"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT OR Apache-2.0"
+license-files = ["LICENSE-MIT", "LICENSE-APACHE"]
+authors = [{ name = "Castle Greyscale" }]
+# Only what every module needs. FastAPI (serve), imageio-ffmpeg (media) and
+# torch (doctor's GPU checks) are imported lazily: the app provides them.
+dependencies = ["platformdirs>=4.0"]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.14",
+    "fastapi>=0.128",
+    "httpx>=0.27",
+    "numpy>=1.26",
+    "safetensors>=0.4.5",
+]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["cuss"]   # includes cuss/ui/base.css
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+# Broad catches in doctor/paths are deliberate: a check or an optional lookup
+# must never take an installer down (FUK's CI ignores the same two).
+ignore = ["BLE001", "S110"]
