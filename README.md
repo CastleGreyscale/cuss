@@ -18,6 +18,13 @@ separate apps.
 | `cuss.stylecheck` | `python -m cuss.stylecheck <styles> --check`: CSS spacing uses the shared scale. |
 | `cuss/ui/base.css` | The shared CSS base. Apps keep a copy and test that it matches. |
 
+## Apps talking to each other
+
+The models live in the app that owns them; another app sends it work over HTTP.
+[docs/postprocess-api.md](docs/postprocess-api.md) is the contract: how one app
+finds another, runs a job, cancels it and collects the files. WTF uses it to send
+SDR → HDR and upscaling to FUK.
+
 ## Rules
 
 - **Nothing here imports an app.** Apps import `cuss`, never the other way round. A test enforces it.
