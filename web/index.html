@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#161616">
+
+    <!-- Primary Meta Tags -->
+    <title>CUSS - Core Unified Studio System | Local-First AI Tools for Post-Production</title>
+    <meta name="title" content="CUSS - Core Unified Studio System | Local-First AI Tools for Post-Production">
+    <meta name="description" content="CUSS is a family of free, open-source AI tools for post-production that run on your own GPU: FUK makes the shots, DAMMIT makes the sound, WTF finds the footage and ASS will make it 3D. Versioned shots in 32-bit EXR, mixes on a loudness target, no telemetry.">
+    <meta name="keywords" content="CUSS, FUK, DAMMIT, WTF, local AI, post-production, VFX, AI video, AI image, EXR, AOV passes, sound design, SFX library, loudness, media browser, image sequence, ACES, Gaussian splat, Blender, Nuke, DaVinci Resolve, open source">
+    <meta name="author" content="Brad Walter">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://cuss-ai.io/">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://cuss-ai.io/">
+    <meta property="og:title" content="CUSS - Filthy names, clean outputs">
+    <meta property="og:description" content="Local-first AI tools for post-production. FUK makes the shots, DAMMIT makes the sound, WTF finds the footage. Free, open source, on your own GPU.">
+    <meta property="og:image" content="https://cuss-ai.io/images/og_img.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="CUSS - Filthy names, clean outputs">
+    <meta property="twitter:description" content="Local-first AI tools for post-production. FUK makes the shots, DAMMIT makes the sound, WTF finds the footage. Free, open source, on your own GPU.">
+    <meta property="twitter:image" content="https://cuss-ai.io/images/og_img.png">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "CUSS - Core Unified Studio System",
+      "url": "https://cuss-ai.io/",
+      "description": "A family of free, open-source, local-first AI tools for post-production.",
+      "hasPart": [
+        { "@type": "SoftwareApplication", "name": "FUK - Framework for Unified Kreation", "url": "https://fuk-ai.io/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Linux, Windows", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
+        { "@type": "SoftwareApplication", "name": "DAMMIT - Diffusion Audio Matching, Mixing & Indexing Toolkit", "url": "https://dammit-ai.io/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Linux, Windows", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
+        { "@type": "SoftwareApplication", "name": "WTF - Wrangling Toolkit for Files", "url": "https://wtf-ai.io/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Linux, Windows", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } }
+      ]
+    }
+    </script>
+
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <link rel="stylesheet" href="./css/header.css">
+    <link rel="stylesheet" href="./css/landing.css">
+    <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<!-- ================================================================ Header -->
+<header class="site-header">
+    <div class="nav">
+        <a class="brand" href="./index.html" aria-label="CUSS home">
+            <img src="./images/cuss_wordmark.svg" alt="CUSS">
+            <span>Core Unified Studio System</span>
+        </a>
+        <nav class="nav-links" aria-label="Sections">
+            <a href="#apps">Apps</a>
+            <a href="#shared">Shared</a>
+            <a href="#principles">Principles</a>
+            <a href="#status">Status</a>
+            <a href="https://github.com/CastleGreyscale/cuss#readme" target="_blank" rel="noopener">Docs</a>
+        </nav>
+        <div class="sisters">
+            <button type="button" class="sisters-btn" aria-expanded="false" aria-controls="sisters-menu">
+                Apps
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="sisters-menu" id="sisters-menu">
+                <div class="sisters-panel">
+                    <div class="sisters-head">The family</div>
+                    <a class="sister fuk" href="https://fuk-ai.io/" target="_blank" rel="noopener">
+                        <span class="sister-logo fuk"><img src="./images/apps/fuk_sm.svg" alt=""></span>
+                        <span>
+                            <b>FUK</b>
+                            <small>Framework for Unified Kreation</small>
+                            <em>Makes the shots: local image and video generation into multi-layer EXR.</em>
+                        </span>
+                        <span class="sister-url">fuk-ai.io &#8599;</span>
+                    </a>
+                    <a class="sister dammit" href="https://dammit-ai.io/" target="_blank" rel="noopener">
+                        <span class="sister-logo dammit"><img src="./images/apps/dammit_mark.svg" alt=""></span>
+                        <span>
+                            <b>DAMMIT</b>
+                            <small>Diffusion Audio Matching, Mixing &amp; Indexing Toolkit</small>
+                            <em>Makes the sound: SFX library search, matching and mixing to a loudness target.</em>
+                        </span>
+                        <span class="sister-url">dammit-ai.io &#8599;</span>
+                    </a>
+                    <a class="sister wtf" href="https://wtf-ai.io/" target="_blank" rel="noopener">
+                        <span class="sister-logo wtf"><img src="./images/apps/wtf_mark.svg" alt=""></span>
+                        <span>
+                            <b>WTF</b>
+                            <small>Wrangling Toolkit for Files</small>
+                            <em>Finds the footage: a sequence-aware media browser for VFX.</em>
+                        </span>
+                        <span class="sister-url">wtf-ai.io &#8599;</span>
+                    </a>
+                    <div class="sister ass">
+                        <span class="sister-logo ass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="m3 7 9 5 9-5"/><path d="M12 12v10"/></svg></span>
+                        <span>
+                            <b>ASS</b>
+                            <small>Asset &amp; Scene Scanner · working name</small>
+                            <em>Will make it 3D: pictures to meshes, phone video to splats, into Blender.</em>
+                        </span>
+                        <span class="sister-url">planned</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="nav-icons">
+            <a class="opt" href="https://bradwalter.substack.com/" target="_blank" rel="noopener" aria-label="Substack">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>
+            </a>
+            <a class="opt" href="https://github.com/CastleGreyscale" target="_blank" rel="noopener" aria-label="GitHub">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+            <a class="nav-cta" href="#install">Get started</a>
+        </div>
+    </div>
+</header>
+
+<main>
+
+<!-- ================================================================== Hero -->
+<section class="hero">
+    <div class="wrap hero-inner">
+        <a class="pill" href="#apps"><b>NEW</b> WTF, the footage browser, joins the family</a>
+        <h1>Filthy names. <em>Clean outputs.</em></h1>
+        <p class="hero-sub">CUSS is a family of free, open-source AI tools for post-production. They run on your own GPU and hand back files a real pipeline can use: versioned shots with 32-bit EXR passes, sound mixed to a loudness target, sequences you can find and play. Everything lands in Nuke, Resolve, Blender and your DAW.</p>
+        <div class="hero-cta">
+            <a class="btn btn-primary" href="#install">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+                Get started
+            </a>
+            <a class="btn btn-ghost" href="#apps">Meet the apps</a>
+        </div>
+        <div class="hero-meta">
+            <span>Free &amp; open source</span>
+            <span>Linux &amp; Windows</span>
+            <span>Your NVIDIA GPU</span>
+            <span>No telemetry</span>
+        </div>
+
+        <div class="window reveal" id="graph">
+            <div class="window-bar">
+                <div class="window-dots"><i></i><i></i><i></i></div>
+                <div class="window-title">CUSS · <b>how the work moves</b></div>
+                <div class="window-tag">click a node</div>
+            </div>
+            <div class="graph">
+                <div class="graph-canvas">
+                    <svg class="graph-svg" viewBox="0 0 960 440" role="img" aria-label="Node graph: your asset server feeds WTF, WTF sends jobs to FUK, FUK sends clips to DAMMIT, and all of them hand files to Nuke, Resolve, Blender and your DAW. ASS, planned, takes photos and video to Blender."></svg>
+                    <div class="graph-legend" aria-hidden="true">
+                        <span><i class="lg-live"></i>Works today</span>
+                        <span><i class="lg-beta"></i>Beta</span>
+                        <span><i class="lg-plan"></i>Planned</span>
+                    </div>
+                </div>
+                <aside class="graph-detail" aria-live="polite">
+                    <h4>Four apps, one pipeline</h4>
+                    <p>WTF finds the footage, FUK makes the shots, DAMMIT makes the sound, and ASS will make it 3D. Each wire is a handoff between them, or out to the apps you finish in.</p>
+                    <div class="picks" role="group" aria-label="Show an app's connections">
+                        <button type="button" class="fuk" data-pick="fuk">FUK</button>
+                        <button type="button" class="dammit" data-pick="dammit">DAMMIT</button>
+                        <button type="button" class="wtf" data-pick="wtf">WTF</button>
+                        <button type="button" class="ass" data-pick="ass">ASS</button>
+                    </div>
+                    <p class="hint">Or click any node.</p>
+                </aside>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================ 01 Apps -->
+<section class="section" id="apps">
+    <div class="wrap">
+        <div class="section-head reveal">
+            <div class="eyebrow" data-n="01">The family</div>
+            <h2>Four apps. One job each.</h2>
+            <p>Each one installs and runs on its own. Put them on one machine and they find each other, share the model weights and send each other work.</p>
+        </div>
+
+        <div class="apps">
+            <article class="app fuk reveal">
+                <div class="app-head">
+                    <span class="app-logo"><img src="./images/apps/fuk_sm.svg" alt=""></span>
+                    <div class="app-name">
+                        <h3>FUK</h3>
+                        <small>Framework for Unified Kreation</small>
+                    </div>
+                    <span class="tag live">Released</span>
+                </div>
+                <p class="app-does">Makes the shots.</p>
+                <p>Image and video generation on your own GPU. Every output is saved as a versioned shot, with depth, normal and matte passes in multi-layer 32-bit EXR, ready for comp.</p>
+                <ul class="ticks">
+                    <li><span><b>Every pass.</b> Depth, normals and cryptomattes from one generation.</span></li>
+                    <li><span><b>Open models.</b> Qwen-Image, FLUX.2, Wan 2.2, LTX-2.5 and more, wired straight in.</span></li>
+                    <li><span><b>Bridges.</b> Blender, PhotoCraft (beta), and a rented GPU when you tick the box.</span></li>
+                </ul>
+                <div class="app-foot"><span>MIT · Linux &amp; Windows</span><a href="https://fuk-ai.io/" target="_blank" rel="noopener">fuk-ai.io &#8599;</a></div>
+            </article>
+
+            <article class="app dammit reveal">
+                <div class="app-head">
+                    <span class="app-logo"><img src="./images/apps/dammit_mark.svg" alt=""></span>
+                    <div class="app-name">
+                        <h3>DAMMIT</h3>
+                        <small>Diffusion Audio Matching, Mixing &amp; Indexing Toolkit</small>
+                    </div>
+                    <span class="tag live">Released</span>
+                </div>
+                <p class="app-does">Makes the sound.</p>
+                <p>Swaps the scratch audio on an AI clip for real sound. It indexes your SFX library, matches each sound event to it, then mixes to a loudness target and puts it back on the picture.</p>
+                <ul class="ticks">
+                    <li><span><b>Your whole library.</b> One search box, built for 300k files.</span></li>
+                    <li><span><b>Hit the number.</b> BS.1770-4 loudness, within 0.2 LU, with a true-peak limiter.</span></li>
+                    <li><span><b>Hand off as AAF.</b> Every library sound on its own clip, with handles.</span></li>
+                </ul>
+                <div class="app-foot"><span>Apache-2.0 · Linux &amp; Windows</span><a href="https://dammit-ai.io/" target="_blank" rel="noopener">dammit-ai.io &#8599;</a></div>
+            </article>
+
+            <article class="app wtf reveal">
+                <div class="app-head">
+                    <span class="app-logo"><img src="./images/apps/wtf_mark.svg" alt=""></span>
+                    <div class="app-name">
+                        <h3>WTF</h3>
+                        <small>Wrangling Toolkit for Files</small>
+                    </div>
+                    <span class="tag test">In testing</span>
+                </div>
+                <p class="app-does">Finds the footage.</p>
+                <p>A media browser for VFX and post. An image sequence shows as the one shot it is, gaps and all. It plays from RAM through an ACES view and pulls into your project, and it never writes to your asset server.</p>
+                <ul class="ticks">
+                    <li><span><b>240 frames, one shot.</b> Headers read without decoding a pixel.</span></li>
+                    <li><span><b>Reviews and proxies.</b> ffmpeg tasks that never overwrite a file.</span></li>
+                    <li><span><b>Search.</b> By what's seen and what's said, on your GPU.</span></li>
+                </ul>
+                <div class="app-foot"><span>MIT or Apache-2.0 · Linux &amp; Windows</span><a href="https://wtf-ai.io/" target="_blank" rel="noopener">wtf-ai.io &#8599;</a></div>
+            </article>
+
+            <article class="app ass reveal">
+                <div class="app-head">
+                    <span class="app-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="m3 7 9 5 9-5"/><path d="M12 12v10"/></svg></span>
+                    <div class="app-name">
+                        <h3>ASS</h3>
+                        <small>Asset &amp; Scene Scanner · working name</small>
+                    </div>
+                    <span class="tag plan">Planned</span>
+                </div>
+                <p class="app-does">Will make it 3D.</p>
+                <p>Turns the real world, or a picture of it, into 3D you can use. It captures, reconstructs and hands off. Modelling, lighting and rendering stay in Blender.</p>
+                <ul class="ticks">
+                    <li><span><b>Image to mesh.</b> TRELLIS.2, moved over from FUK's 3D tab.</span></li>
+                    <li><span><b>Video to splat.</b> Sharp frames, cameras solved by COLMAP, trained in Brush.</span></li>
+                    <li><span><b>Measured or invented.</b> A splat comes from real views. A mesh from one picture guesses the sides it can't see, and ASS will say so.</span></li>
+                </ul>
+                <div class="app-foot"><span>Design spec done · starts after WTF v1</span><span>GLB · OBJ · PLY</span></div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================== 02 Shared -->
+<section class="section" id="shared">
+    <div class="wrap split">
+        <div class="split-copy reveal">
+            <div class="section-head">
+                <div class="eyebrow" data-n="02">Shared plumbing</div>
+                <h2>One settings file. One models folder.</h2>
+                <p>The apps share a small Python package, <code>cuss</code>, for the dull parts: where files live, how the apps install, how they check themselves and how they find each other. So they install, set up and look the same while staying separate apps.</p>
+            </div>
+            <ul class="ticks">
+                <li><span><b>Weights downloaded once.</b> <code>models_dir</code> in <code>cuss.toml</code> is the one folder every app reads. FUK and DAMMIT run diffusion through the same pinned DiffSynth-Studio, so they share weights.</span></li>
+                <li><span><b>One line to install.</b> Each app installs with one command on Linux or Windows, and <code>doctor</code> checks the GPU, the models and the ports, with a fix for every problem.</span></li>
+                <li><span><b>Updates keep your settings.</b> New settings arrive and untouched defaults move with the release. What you changed stays.</span></li>
+                <li><span><b>Work goes to the app that owns the model.</b> WTF doesn't carry a copy of FUK's upscalers. It sends FUK the job over local HTTP and collects the files.</span></li>
+                <li><span><b>One look.</b> The same dark UI, with one accent each: purple, teal, orange and lime.</span></li>
+            </ul>
+            <p class="fine" style="margin-top:1rem">The apps pin an exact commit of <code>cuss</code> and ship that copy, so you need neither git nor PyPI. <a href="https://github.com/CastleGreyscale/cuss/blob/main/docs/postprocess-api.md" target="_blank" rel="noopener">How the apps send each other work &rarr;</a></p>
+        </div>
+
+        <div class="reveal">
+            <div class="terminal">
+                <div class="window-bar">
+                    <div class="window-dots"><i></i><i></i><i></i></div>
+                    <div class="window-title">~/.config/cuss/cuss.toml</div>
+                    <span class="window-note">%APPDATA%\cuss on Windows</span>
+                </div>
+<pre class="toml"><span class="c"># one per user, read by every CUSS app</span>
+<span class="k">models_dir</span> = <span class="s">"/data/models"</span>
+
+[<span class="t">tools</span>]
+<span class="k">ffmpeg</span> = <span class="s">"/usr/bin/ffmpeg"</span>
+
+[<span class="t">services</span>]
+<span class="k">ollama_host</span> = <span class="s">"http://localhost:11434"</span>
+
+<span class="c"># each app says where its things are,</span>
+<span class="c"># so its sisters can find them</span>
+[<span class="t">apps.fuk</span>]
+<span class="k">port</span> = <span class="n">8000</span>
+<span class="k">outputs_dir</span> = <span class="s">"/home/me/.local/share/cuss/fuk/outputs"</span></pre>
+            </div>
+            <div class="terminal" style="margin-top:1rem">
+                <div class="window-bar">
+                    <div class="window-dots"><i></i><i></i><i></i></div>
+                    <div class="window-title">Linux &middot; bash</div>
+                </div>
+<pre class="doctor"><span class="c"># the shared checks every app's doctor starts with</span>
+<span class="ok">PASS</span>  OS       Linux 7.3.10-zen1-1-zen (x86_64)
+<span class="ok">PASS</span>  GPU      NVIDIA GeForce RTX 4090, 24 GB VRAM
+<span class="ok">PASS</span>  Driver   NVIDIA driver 620.85.02
+<span class="ok">PASS</span>  ffmpeg   ffmpeg n9.1 (/usr/bin/ffmpeg)
+<span class="ok">PASS</span>  Network  Backend port 8000 is free
+<span class="ok">PASS</span>  Ollama   Ollama at http://localhost:11434 (4 models)
+
+  0 failed, 0 warnings, 6 passed</pre>
+            </div>
+            <p class="fine" style="margin-top:.75rem">A real run of the shared checks. Each app adds its own, for its models and folders, and anything that isn't a PASS comes with a fix.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ========================================================== 03 Principles -->
+<section class="section" id="principles">
+    <div class="wrap">
+        <div class="section-head reveal">
+            <div class="eyebrow" data-n="03">Principles</div>
+            <h2>Filthy names. Serious about files.</h2>
+            <p>The names are a joke. The rest isn't.</p>
+        </div>
+        <div class="principles">
+            <div class="principle reveal">
+                <h3>Local first</h3>
+                <p>Generation, matching, search and transcripts run on your GPU. No API keys, uploads or telemetry. A rented GPU is a tick box in FUK, never the default.</p>
+            </div>
+            <div class="principle reveal">
+                <h3>Files a pipeline can use</h3>
+                <p>32-bit EXR with real passes, loudness measured to BS.1770-4, sequences kept as sequences, and AAF for the sound editor.</p>
+            </div>
+            <div class="principle reveal">
+                <h3>Never over your work</h3>
+                <p>Versions, not overwrites. WTF is read-only on the server, DAMMIT writes beside FUK's files, and a taken name gets a new one.</p>
+            </div>
+            <div class="principle reveal">
+                <h3>Licences checked</h3>
+                <p>Every model is checked for paid work before it goes in. Anything non-commercial is labelled as such or left out.</p>
+            </div>
+            <div class="principle reveal">
+                <h3>Honest about limits</h3>
+                <p>The apps say when a colour space is assumed or a mesh is guessed. The sites say which demos are simulated.</p>
+            </div>
+            <div class="principle reveal">
+                <h3>Sisters, not a suite</h3>
+                <p>No app needs another. Together they share a models folder, a settings file and the work.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================== 04 Status -->
+<section class="section" id="status">
+    <div class="wrap">
+        <div class="section-head reveal">
+            <div class="eyebrow" data-n="04">Status</div>
+            <h2>Where it's at.</h2>
+            <p>FUK and DAMMIT are released and need testers on real jobs. WTF is built and being tested. ASS is a design spec.</p>
+        </div>
+
+        <div class="board reveal" role="table" aria-label="Status of each app">
+            <div class="board-row board-headrow" role="row">
+                <span role="columnheader">App</span><span role="columnheader">State</span><span role="columnheader">Working on</span><span role="columnheader">Get it</span>
+            </div>
+            <div class="board-row fuk" role="row">
+                <span role="cell" class="board-app"><i></i>FUK</span>
+                <span role="cell"><span class="tag live">Released</span></span>
+                <span role="cell">Quality of life, speed, the ArtCraft bridge</span>
+                <span role="cell"><a href="https://github.com/CastleGreyscale/fuk/releases/latest" target="_blank" rel="noopener">Latest release &#8599;</a></span>
+            </div>
+            <div class="board-row dammit" role="row">
+                <span role="cell" class="board-app"><i></i>DAMMIT</span>
+                <span role="cell"><span class="tag live">Released</span></span>
+                <span role="cell">Refining on real projects, testing the AAF in Pro Tools</span>
+                <span role="cell"><a href="https://github.com/CastleGreyscale/dammit/releases/latest" target="_blank" rel="noopener">Latest release &#8599;</a></span>
+            </div>
+            <div class="board-row wtf" role="row">
+                <span role="cell" class="board-app"><i></i>WTF</span>
+                <span role="cell"><span class="tag test">In testing</span></span>
+                <span role="cell">Checking every output in Nuke and Resolve, then installers</span>
+                <span role="cell"><a href="https://github.com/CastleGreyscale/wtf#build-and-run" target="_blank" rel="noopener">Build from source &#8599;</a></span>
+            </div>
+            <div class="board-row ass" role="row">
+                <span role="cell" class="board-app"><i></i>ASS</span>
+                <span role="cell"><span class="tag plan">Planned</span></span>
+                <span role="cell">Starts after WTF v1, by moving the 3D tab out of FUK</span>
+                <span role="cell" class="dim">Not yet</span>
+            </div>
+            <div class="board-row cuss" role="row">
+                <span role="cell" class="board-app"><i></i>cuss</span>
+                <span role="cell"><span class="tag live">Released</span></span>
+                <span role="cell">The shared package. It changes when the apps need it to.</span>
+                <span role="cell"><a href="https://github.com/CastleGreyscale/cuss" target="_blank" rel="noopener">GitHub &#8599;</a></span>
+            </div>
+        </div>
+
+        <div class="roadmap">
+            <div class="col now reveal">
+                <h3>Now</h3>
+                <ul>
+                    <li>Testers for FUK and DAMMIT on real jobs</li>
+                    <li>WTF on a real asset server</li>
+                    <li>WTF installers</li>
+                </ul>
+            </div>
+            <div class="col next reveal">
+                <h3>Next</h3>
+                <ul>
+                    <li>ASS: the 3D tab moves out of FUK</li>
+                    <li>ASS: phone video to splat, with a real splat viewer</li>
+                    <li>A DaVinci Resolve bridge</li>
+                </ul>
+            </div>
+            <div class="col later reveal">
+                <h3>Later</h3>
+                <ul>
+                    <li>Lifting one object out of a splat</li>
+                    <li>Raspberry Pi camera rigs</li>
+                    <li>AMD ROCm &amp; Apple Silicon</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================= 05 Install -->
+<section class="section" id="install">
+    <div class="wrap split">
+        <div class="split-copy reveal">
+            <div class="section-head">
+                <div class="eyebrow" data-n="05">Get started</div>
+                <h2>One line each.</h2>
+                <p>FUK and DAMMIT install with one command and share a models folder, so start with the one you need and add the other later. WTF builds from source for now.</p>
+            </div>
+            <dl class="reqs">
+                <div class="req"><dt>System</dt><dd>Linux or Windows 10/11</dd></div>
+                <div class="req"><dt>GPU</dt><dd>NVIDIA, 8 GB+ VRAM<small>more for video</small></dd></div>
+                <div class="req"><dt>Models</dt><dd>One folder, shared<small><code>models_dir</code> in cuss.toml</small></dd></div>
+                <div class="req"><dt>WTF</dt><dd>Rust and bun<small><a href="https://github.com/CastleGreyscale/wtf#build-and-run" target="_blank" rel="noopener">build guide &#8599;</a></small></dd></div>
+            </dl>
+        </div>
+
+        <div class="reveal">
+            <div class="terminal" id="install-term">
+                <div class="window-bar">
+                    <div class="seg sm" role="group" aria-label="System">
+                        <button type="button" data-os="linux" aria-pressed="true">Linux</button>
+                        <button type="button" data-os="win" aria-pressed="false">Windows</button>
+                    </div>
+                    <div class="window-title" data-os-title>bash</div>
+                    <button type="button" class="copy" data-copy-os>Copy</button>
+                </div>
+<pre id="cmds-linux" data-os-pane="linux"><span class="c"># FUK: images and video</span>
+<span class="p">$ </span><span data-cmd>curl -LsSf https://github.com/CastleGreyscale/fuk/releases/latest/download/install.sh | sh</span>
+<span class="p">$ </span><span data-cmd>fuk run</span>
+<span class="c"># DAMMIT: sound</span>
+<span class="p">$ </span><span data-cmd>curl -LsSf https://github.com/CastleGreyscale/dammit/releases/latest/download/install.sh | sh</span>
+<span class="p">$ </span><span data-cmd>dammit models get clap</span>
+<span class="p">$ </span><span data-cmd>dammit run</span></pre>
+<pre id="cmds-win" data-os-pane="win" hidden><span class="c"># FUK: images and video</span>
+<span class="p">&gt; </span><span data-cmd>irm https://github.com/CastleGreyscale/fuk/releases/latest/download/install.ps1 | iex</span>
+<span class="p">&gt; </span><span data-cmd>fuk run</span>
+<span class="c"># DAMMIT: sound</span>
+<span class="p">&gt; </span><span data-cmd>irm https://github.com/CastleGreyscale/dammit/releases/latest/download/install.ps1 | iex</span>
+<span class="p">&gt; </span><span data-cmd>dammit models get clap</span>
+<span class="p">&gt; </span><span data-cmd>dammit run</span></pre>
+            </div>
+            <p class="fine" style="margin-top:1rem">Each app's own site has the full guide: <a href="https://fuk-ai.io/#install" target="_blank" rel="noopener">FUK</a>, <a href="https://dammit-ai.io/#install" target="_blank" rel="noopener">DAMMIT</a>, <a href="https://wtf-ai.io/#install" target="_blank" rel="noopener">WTF</a>. Each installer goes into your user folders, keeps your settings and outputs when it updates, and reads the same <code>cuss.toml</code>.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================ Closer -->
+<section class="wrap" aria-label="Follow along">
+    <div class="closer reveal">
+        <h2>Render locally. Swear freely.</h2>
+        <p>Follow along for releases, updates and technical deep-dives.</p>
+        <div class="hero-cta">
+            <a class="btn btn-primary" href="https://github.com/CastleGreyscale" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                Follow on GitHub
+            </a>
+            <a class="btn btn-ghost" href="https://bradwalter.substack.com/" target="_blank" rel="noopener">Substack</a>
+            <a class="btn btn-ghost btn-app fuk" href="https://fuk-ai.io/" target="_blank" rel="noopener">FUK &#8599;</a>
+            <a class="btn btn-ghost btn-app dammit" href="https://dammit-ai.io/" target="_blank" rel="noopener">DAMMIT &#8599;</a>
+            <a class="btn btn-ghost btn-app wtf" href="https://wtf-ai.io/" target="_blank" rel="noopener">WTF &#8599;</a>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- ============================================================ Footer -->
+<footer class="site-footer">
+    <div class="wrap">
+        <div class="foot">
+            <div class="foot-brand">
+                <div class="brandline"><img src="./images/cuss_wordmark.svg" alt="CUSS"></div>
+                <p>Core Unified Studio System. Local-first AI tools for post-production.</p>
+            </div>
+            <div>
+                <h4>Apps</h4>
+                <ul>
+                    <li><a class="sis fuk" href="https://fuk-ai.io/" target="_blank" rel="noopener">FUK</a></li>
+                    <li><a class="sis dammit" href="https://dammit-ai.io/" target="_blank" rel="noopener">DAMMIT</a></li>
+                    <li><a class="sis wtf" href="https://wtf-ai.io/" target="_blank" rel="noopener">WTF</a></li>
+                    <li><a class="sis ass" href="#apps">ASS <small>planned</small></a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>This page</h4>
+                <ul>
+                    <li><a href="#apps">The family</a></li>
+                    <li><a href="#shared">Shared plumbing</a></li>
+                    <li><a href="#principles">Principles</a></li>
+                    <li><a href="#status">Status</a></li>
+                    <li><a href="#install">Get started</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Docs</h4>
+                <ul>
+                    <li><a href="https://github.com/CastleGreyscale/cuss#readme" target="_blank" rel="noopener">cuss README</a></li>
+                    <li><a href="https://github.com/CastleGreyscale/cuss/blob/main/docs/postprocess-api.md" target="_blank" rel="noopener">Post-processing API</a></li>
+                    <li><a href="https://fuk-ai.io/wiki.html" target="_blank" rel="noopener">FUK wiki</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Community</h4>
+                <ul>
+                    <li><a href="https://github.com/CastleGreyscale" target="_blank" rel="noopener">GitHub</a></li>
+                    <li><a href="https://bradwalter.substack.com/" target="_blank" rel="noopener">Substack</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="foot-base">
+            <span>&copy; 2026 CUSS - Core Unified Studio System. Each app is open source under its own licence: MIT, Apache 2.0, or either.</span>
+            <span>Filthy names, clean outputs.</span>
+        </div>
+    </div>
+</footer>
+
+<script src="./js/landing.js" defer></script>
+</body>
+</html>
