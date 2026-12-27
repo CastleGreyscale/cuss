@@ -46,6 +46,29 @@ collect the files. WTF is the first such client (Tasks → "SDR → HDR (FUK)" a
 3. To stop: `POST /api/cancel/{generation_id}`. The job ends `cancelled`
    (FUK kills its subprocess within about half a second).
 
+## Sharing the GPU
+
+The apps share one GPU, so whoever is about to use it says so, and whoever is
+only holding on to it lets go.
+
+- **A client's own models go first.** Before it starts a job, a client frees
+  the GPU of any models it keeps loaded.
+- **FUK asks too**, before anything it runs on this machine, its own UI's jobs
+  and LoRA training included. It only asks what's on this machine, and goes on
+  whatever the answer, or without one:
+  - **WTF's AI backend** (`[ai] service` in WTF's `config.toml`,
+    `http://127.0.0.1:8485` by default) **and DAMMIT** (`[apps.dammit] port` in
+    `cuss.toml`, 8001 by default): `POST /unload` with `{"wait": seconds}`, how
+    long to let work in progress finish. The answer is
+    `{"done": bool, "loaded": [...]}`; with `done` false the models go when
+    that work ends. An app that keeps models loaded offers the same route.
+  - **Ollama** (`OLLAMA_HOST`): every model it has on the GPU, whoever loaded
+    it, with `keep_alive: 0`. Models running on the CPU stay.
+- **`GET /health` has `gpu_busy`**: true while FUK uses this machine's GPU
+  (jobs on a pod don't count). A client holds its own long GPU work while it's
+  true. Missing (an older FUK) means false; a FUK that accepts the connection
+  but doesn't answer in time counts as busy.
+
 ## Results
 
 All paths are absolute, in FUK's output folders. The client copies or hard-links
