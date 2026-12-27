@@ -87,7 +87,7 @@ Every error answer is JSON `{"detail": "..."}`, a sentence to show as it is.
 
 | Status | Means |
 | --- | --- |
-| 409 | The GPU is leased (LoRA training): try later. Say "FUK's GPU is busy". |
+| 409 | The GPU is busy with another job or a LoRA training: try later. `detail` says which; show it. |
 | 400 / 422 | A malformed request: the client's bug. |
 
 Anything that goes wrong once the job runs, such as a missing source, a format
