@@ -40,10 +40,12 @@ DejaVu Sans.
 ## The node graph
 
 The hero draws the apps, what comes into them (asset server, SFX library, photos and video)
-and where they hand off (Nuke, Resolve, a DAW, Blender). Click a node, or one of the app
+and where they hand off (Nuke, Resolve, a DAW). A Nuke-style backdrop, "FUK Bridges", holds the
+apps FUK works inside, each wired two-way and drawn thicker: Blender (works), PhotoCraft (beta)
+and EffectCraft (planned), the last two from ArtCraft. Click a node, or one of the app
 buttons, to see its wires and what each one carries. Solid wires work today, dashed is beta
 (WTF → FUK: built, first real runs now), dotted is planned (everything ASS). The nodes and
-wires, and their wording, are the `NODES` and `EDGES` tables at the top of the graph code in
+wires, and their wording, are the `NODES` and `EDGES` tables (and `BACKDROP`) at the top of the graph code in
 `js/landing.js`.
 
 ## Keeping it true

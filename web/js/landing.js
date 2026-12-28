@@ -77,7 +77,8 @@
     const intro = detail.innerHTML;
 
     /* kind: app | tool (where you finish) | src (what comes in).
-       x, y is the centre in the 960 x 440 viewBox. */
+       x, y is the centre in the 960 x 480 viewBox. bridge: the app hosts a
+       CUSS panel (two-way, inside the app), drawn inside the Bridges backdrop. */
     const NODES = {
         server:  { kind: 'src',  x: 85,  y: 70,  name: 'Asset server', title: 'Your asset server',
                    text: 'Plates, renders and references on the facility\'s shares. WTF reads them and never writes to them.' },
@@ -92,21 +93,30 @@
         fuk:     { kind: 'app', app: 'fuk', x: 490, y: 190, name: 'FUK', sub: 'makes the shots', title: 'FUK',
                    small: 'Framework for Unified Kreation', site: 'https://fuk-ai.io/', siteName: 'fuk-ai.io',
                    text: 'Image and video generation on your GPU, saved as versioned shots with depth, normal and matte passes in multi-layer 32-bit EXR. The flagship.' },
-        dammit:  { kind: 'app', app: 'dammit', x: 560, y: 320, name: 'DAMMIT', sub: 'makes the sound', title: 'DAMMIT',
+        dammit:  { kind: 'app', app: 'dammit', x: 560, y: 305, name: 'DAMMIT', sub: 'makes the sound', title: 'DAMMIT',
                    small: 'Diffusion Audio Matching, Mixing & Indexing Toolkit', site: 'https://dammit-ai.io/', siteName: 'dammit-ai.io',
                    text: 'Splits an AI clip\'s scratch audio into sound events, finds each one in your SFX library, mixes to a loudness target and puts it back on the picture.' },
         ass:     { kind: 'app', app: 'ass', x: 300, y: 395, name: 'ASS', sub: 'will make it 3D', title: 'ASS', planned: true,
                    small: 'Asset & Scene Scanner',
                    text: 'Planned. A picture becomes a mesh, phone video becomes a Gaussian splat, and both land in Blender. The design spec is done; work starts after WTF v1.' },
 
-        nuke:    { kind: 'tool', x: 875, y: 60,  name: 'Nuke', title: 'Nuke', text: 'Where the shots are comped.' },
-        resolve: { kind: 'tool', x: 875, y: 165, name: 'Resolve', title: 'DaVinci Resolve', text: 'Edit, grade and finish. A direct bridge is on the roadmap.' },
-        daw:     { kind: 'tool', x: 875, y: 270, name: 'Your DAW', title: 'Your DAW', text: 'Pro Tools, Reaper, Resolve\'s Fairlight: wherever the sound editor works.' },
-        blender: { kind: 'tool', x: 875, y: 385, name: 'Blender', title: 'Blender', text: 'Modelling, layout, lighting and rendering. Both FUK and ASS hand work to it.' },
+        nuke:    { kind: 'tool', x: 875, y: 45,  name: 'Nuke', title: 'Nuke', text: 'Where the shots are comped.' },
+        resolve: { kind: 'tool', x: 875, y: 115, name: 'Resolve', title: 'DaVinci Resolve', text: 'Edit, grade and finish. A direct bridge is on the roadmap.' },
+        daw:     { kind: 'tool', x: 875, y: 185, name: 'Your DAW', title: 'Your DAW', text: 'Pro Tools, Reaper, Resolve\'s Fairlight: wherever the sound editor works.' },
+
+        blender:     { kind: 'tool', bridge: true, x: 875, y: 300, name: 'Blender', title: 'Blender',
+                       text: 'Modelling, layout, lighting and rendering. FUK\'s Blender Bridge works inside it, and ASS will hand it meshes and splats.' },
+        photocraft:  { kind: 'tool', bridge: true, x: 875, y: 365, name: 'PhotoCraft', title: 'PhotoCraft',
+                       small: 'ArtCraft\'s image editor', site: 'https://getartcraft.com/', siteName: 'getartcraft.com',
+                       text: 'An open-source image editor. FUK\'s panel sits beside the canvas, so you stay in PhotoCraft while FUK generates.' },
+        effectcraft: { kind: 'tool', bridge: true, planned: true, x: 875, y: 430, name: 'EffectCraft', title: 'EffectCraft',
+                       small: 'ArtCraft\'s compositor', site: 'https://getartcraft.com/', siteName: 'getartcraft.com',
+                       text: 'An open-source motion graphics and VFX compositor: layers, keyframes, effects, 3D cameras and a render queue. A FUK bridge for it is planned.' },
     };
 
     /* from/to are node ids, ports are the sides the wire leaves and enters
-       (l r t b), with an optional x offset along a top or bottom side. */
+       (l r t b), with an optional offset fo along that side (x on top or bottom,
+       y on left or right). */
     const EDGES = [
         { from: 'server', to: 'wtf', fp: 'r', tp: 'l', state: 'live',
           text: 'Browsed read-only. thumbd, a small service on the file server, makes the thumbnails next to the disks.' },
@@ -116,12 +126,16 @@
           text: 'Copy for Nuke: Read nodes with their frame ranges, ready to paste into the Node Graph.' },
         { from: 'wtf', to: 'resolve', fp: 'r', tp: 'l', state: 'live',
           text: 'Proxies in <code>Proxy/</code>, where Resolve links them, and subtitles beside the clip.' },
-        { from: 'fuk', to: 'nuke', fp: 'r', tp: 'l', state: 'live',
+        { from: 'fuk', to: 'nuke', fp: 'r', fo: -18, tp: 'l', state: 'live',
           text: 'Multi-layer 32-bit EXR: beauty, depth, normals and cryptomattes from one generation.' },
-        { from: 'fuk', to: 'resolve', fp: 'r', tp: 'l', state: 'live',
+        { from: 'fuk', to: 'resolve', fp: 'r', fo: -8, tp: 'l', state: 'live',
           text: 'EXR sequences and HLG masters drop straight onto the timeline.' },
-        { from: 'fuk', to: 'blender', fp: 'r', tp: 'l', state: 'live', both: true,
-          text: 'The Blender Bridge: your scene\'s depth and pose passes drive generation, with a live preview in the viewport.' },
+        { from: 'fuk', to: 'blender', fp: 'r', fo: 6, tp: 'l', state: 'live', both: true, bridge: true,
+          text: 'The Blender Bridge: your scene\'s depth and pose passes drive generation, with a live preview in the viewport. Camera moves drive VACE video.' },
+        { from: 'fuk', to: 'photocraft', fp: 'r', fo: 15, tp: 'l', state: 'beta', both: true, bridge: true,
+          text: 'The PhotoCraft Bridge: paint a mask or rough out a comp in PhotoCraft, generate in FUK, and the result comes back as a new layer.' },
+        { from: 'fuk', to: 'effectcraft', fp: 'r', fo: 24, tp: 'l', state: 'planned', both: true, bridge: true,
+          text: 'Planned: a FUK bridge inside EffectCraft, the way PhotoCraft has one, so a comp can ask FUK for a shot and get it back as a layer.' },
         { from: 'fuk', to: 'dammit', fp: 'b', fo: 20, tp: 't', state: 'live',
           text: 'Send a clip to DAMMIT. The finished sound comes back as <code>generated_dammit.mp4</code>, beside the clip, where FUK\'s gallery plays it.' },
         { from: 'sfx', to: 'dammit', fp: 'r', tp: 'l', state: 'live',
@@ -140,6 +154,8 @@
     const STATE = { live: ['live', 'Works'], beta: ['beta', 'Beta'], planned: ['plan', 'Planned'] };
 
     const SIZE = { app: [150, 56], tool: [120, 40], src: [130, 40] };
+    // The Bridges backdrop, Nuke style: a tinted box with a title, behind the host apps.
+    const BACKDROP = { x: 798, y: 238, w: 154, h: 220, label: 'FUK BRIDGES' };
     for (const [id, n] of Object.entries(NODES)) {
         n.id = id;
         [n.w, n.h] = SIZE[n.kind];
@@ -148,15 +164,16 @@
 
     function port(n, side, off = 0) {
         switch (side) {
-            case 'l': return [n.x - n.w / 2, n.y, -1, 0];
-            case 'r': return [n.x + n.w / 2, n.y, 1, 0];
+            case 'l': return [n.x - n.w / 2, n.y + off, -1, 0];   // on a side, off moves it down
+            case 'r': return [n.x + n.w / 2, n.y + off, 1, 0];
             case 't': return [n.x + off, n.y - n.h / 2, 0, -1];
             default:  return [n.x + off, n.y + n.h / 2, 0, 1];
         }
     }
     function wire(e) {
         const a = NODES[e.from], b = NODES[e.to];
-        const [x0, y0, dx0, dy0] = port(a, e.fp, e.fo);
+        let [x0, y0, dx0, dy0] = port(a, e.fp, e.fo);
+        if (e.both) { x0 += dx0 * 7; y0 += dy0 * 7; }   // room for the head back into the source
         const [x3, y3, dx3, dy3] = port(b, e.tp, e.to_off);
         const k = Math.max(36, Math.hypot(x3 - x0, y3 - y0) * 0.45);
         const x1 = x0 + dx0 * k, y1 = y0 + dy0 * k;
@@ -172,23 +189,36 @@
         return n;
     };
 
+    const gBack = mk('g', { class: 'backdrop', 'aria-hidden': 'true' }, svg);
+    mk('rect', { x: BACKDROP.x, y: BACKDROP.y, width: BACKDROP.w, height: BACKDROP.h, rx: 10 }, gBack);
+    mk('path', { class: 'bd-bar', d: `M${BACKDROP.x + 10},${BACKDROP.y} H${BACKDROP.x + BACKDROP.w - 10} A10,10 0 0 1 ${BACKDROP.x + BACKDROP.w},${BACKDROP.y + 10} V${BACKDROP.y + 30} H${BACKDROP.x} V${BACKDROP.y + 10} A10,10 0 0 1 ${BACKDROP.x + 10},${BACKDROP.y} Z` }, gBack);
+    const bdT = mk('text', { class: 'bd-label', x: BACKDROP.x + 12, y: BACKDROP.y + 19.5 }, gBack); bdT.textContent = BACKDROP.label;
+
     const gEdges = mk('g', { class: 'edges' }, svg);
     const gNodes = mk('g', { class: 'nodes' }, svg);
 
     EDGES.forEach((e, i) => {
         const src = NODES[e.from];
-        const g = mk('g', { class: `edge ${e.state} ${appOf(src) || 'cuss'}` }, gEdges);
+        const g = mk('g', { class: `edge ${e.state} ${appOf(src) || 'cuss'}${e.bridge ? ' bridge' : ''}` }, gEdges);
         const w = wire(e);
         mk('path', { class: 'wire', d: w.d }, g);
         mk('path', { class: 'flow', d: w.d }, g);
         const [tx, ty] = w.tip, [ux, uy] = w.dir;          // arrow points along (ux, uy) into the node
         const px = -uy, py = ux;
-        mk('path', { class: 'arrow', d: `M${tx},${ty} L${tx - ux * 9 + px * 5},${ty - uy * 9 + py * 5} L${tx - ux * 9 - px * 5},${ty - uy * 9 - py * 5} Z` }, g);
+        const head = (hx, hy, vx, vy) => {               // a head at (hx, hy) pointing along (vx, vy)
+            const qx = -vy, qy = vx;
+            mk('path', { class: 'arrow', d: `M${hx},${hy} L${hx - vx * 9 + qx * 5},${hy - vy * 9 + qy * 5} L${hx - vx * 9 - qx * 5},${hy - vy * 9 - qy * 5} Z` }, g);
+        };
+        head(tx, ty, ux, uy);
+        if (e.both) {                                    // two-way: a head back into the source too
+            const [sx, sy, dx, dy] = port(src, e.fp, e.fo);
+            head(sx, sy, -dx, -dy);
+        }
         e.g = g; e.i = i;
     });
 
     for (const n of Object.values(NODES)) {
-        const cls = ['node', n.kind, appOf(n) || '', n.planned ? 'planned' : ''].join(' ');
+        const cls = ['node', n.kind, appOf(n) || '', n.planned ? 'planned' : '', n.bridge ? 'bridge' : ''].join(' ');
         const g = mk('g', { class: cls, tabindex: '0', role: 'button', 'aria-label': `${n.title}: show its connections` }, gNodes);
         const x = n.x - n.w / 2, y = n.y - n.h / 2;
         mk('rect', { class: 'box', x, y, width: n.w, height: n.h, rx: 8 }, g);
@@ -198,6 +228,7 @@
             const t = mk('text', { class: 'name', x: x + 32, y: y + 25 }, g); t.textContent = n.name;
             const s = mk('text', { class: 'sub', x: x + 32, y: y + 42 }, g); s.textContent = n.sub;
         } else {
+            if (n.planned) g.querySelector('rect.box').setAttribute('stroke-dasharray', '5 4');
             const t = mk('text', { class: 'name', x: n.x, y: n.y + 4.5, 'text-anchor': 'middle' }, g); t.textContent = n.name;
         }
         n.g = g;
@@ -237,7 +268,8 @@
             const fromApp = appOf(NODES[e.from]) || 'cuss';
             const arrow = e.both ? '↔' : out ? '→' : '←';
             const [tcls, tlabel] = STATE[e.state];
-            html += `<li class="${fromApp}"><span class="to"><i></i>${arrow} ${esc(other.title)}<span class="tag ${tcls}">${tlabel}</span></span>${e.text}</li>`;
+            const kind = e.bridge ? '<span class="kind">bridge</span>' : '';
+            html += `<li class="${fromApp}"><span class="to"><i></i>${arrow} ${esc(other.title)}${kind}<span class="tag ${tcls}">${tlabel}</span></span>${e.text}</li>`;
         }
         html += '</ul><p class="hint">Click it again, or press Esc, to see everything.</p>';
         detail.innerHTML = html;
