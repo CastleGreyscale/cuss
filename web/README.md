@@ -44,7 +44,8 @@ tile with 12% of that colour mixed in (`#0A0A0A` blended toward it). `dammit_mar
 DAMMIT's own, unchanged. `fuk_mark.svg` is the outlined FUK letters from the FUK site's
 `fuk_sm.svg` in `#A855F7`, the doc's mark purple, since `#773396` is too dark on dark.
 `wtf_mark.svg` and `ass_mark.svg` are their outlined letters in `#F7772B` and `#C6F135`.
-The other sites still show the older FUK and WTF marks in their Sisters menus.
+The FUK, DAMMIT and WTF sites copy these into their Sisters menus (and WTF's favicon); copy
+again from here when a mark changes. FUK's favicon is `fuk_mark.svg`.
 
 ## The node graph
 
