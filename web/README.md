@@ -15,7 +15,7 @@ python3 -m http.server -d web 8080    # then open http://127.0.0.1:8080
 | `css/header.css` | Header, nav and the **Apps** menu (the app sites' Sisters menu, with all four apps). |
 | `css/landing.css` | Everything else. Tokens are at the top, then `.fuk` / `.dammit` / `.wtf` / `.ass`, which set `--c`, `--c-text` and `--c-a` for anything that belongs to one app. |
 | `js/landing.js` | Reveal-on-scroll, the Apps menu, the install tabs and copy button, and the hero's node graph. |
-| `images/` | `cuss_wordmark.svg` (header, footer), `cuss_mark.svg` (same as `favicon.svg`), `og_img.png` (1200×630 link preview), `apps/` (FUK's, DAMMIT's and WTF's marks, as their own sites show them). |
+| `images/` | `cuss_wordmark.svg` (header, footer), `cuss_mark.svg` (same as `favicon.svg`), `og_img.png` (1200×630 link preview), `apps/` (FUK's, DAMMIT's and WTF's marks, as their own sites show them, and ASS's). |
 
 ## Colour
 
@@ -57,6 +57,6 @@ of them changes, change it here too:
 - **`cuss.toml`**: the example in `cuss/config.py`'s docstring.
 - **`doctor` output**: a real run of `cuss.doctor`'s shared checks (OS, GPU, driver, ffmpeg,
   port, Ollama) on an RTX 4090. Run them again if the format changes.
-- **ASS**: the name and its lime colour are still open questions in the spec. The page calls
-  it a working name. If it's renamed, change the Apps menu, the card, the graph, the status
-  board, the footer and the keywords.
+- **ASS**: its mark, `images/apps/ass_mark.svg`, is the outlined letters from
+  `assets/branding/cuss/ass.svg` in lime on a dark tile, like WTF's. If it's renamed, change
+  the Apps menu, the card, the graph, the status board, the footer and the keywords.

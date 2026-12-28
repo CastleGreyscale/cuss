@@ -96,7 +96,7 @@
                    small: 'Diffusion Audio Matching, Mixing & Indexing Toolkit', site: 'https://dammit-ai.io/', siteName: 'dammit-ai.io',
                    text: 'Splits an AI clip\'s scratch audio into sound events, finds each one in your SFX library, mixes to a loudness target and puts it back on the picture.' },
         ass:     { kind: 'app', app: 'ass', x: 300, y: 395, name: 'ASS', sub: 'will make it 3D', title: 'ASS', planned: true,
-                   small: 'Asset & Scene Scanner · working name',
+                   small: 'Asset & Scene Scanner',
                    text: 'Planned. A picture becomes a mesh, phone video becomes a Gaussian splat, and both land in Blender. The design spec is done; work starts after WTF v1.' },
 
         nuke:    { kind: 'tool', x: 875, y: 60,  name: 'Nuke', title: 'Nuke', text: 'Where the shots are comped.' },
