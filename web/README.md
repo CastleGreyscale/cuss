@@ -15,7 +15,7 @@ python3 -m http.server -d web 8080    # then open http://127.0.0.1:8080
 | `css/header.css` | Header, nav and the **Apps** menu (the app sites' Sisters menu, with all four apps). |
 | `css/landing.css` | Everything else. Tokens are at the top, then `.fuk` / `.dammit` / `.wtf` / `.ass`, which set `--c`, `--c-text` and `--c-a` for anything that belongs to one app. |
 | `js/landing.js` | Reveal-on-scroll, the Apps menu, the install tabs and copy button, and the hero's node graph. |
-| `images/` | `cuss_wordmark.svg` (header, footer), `cuss_mark.svg` (same as `favicon.svg`), `og_img.png` (1200×630 link preview), `apps/` (FUK's, DAMMIT's and WTF's marks, as their own sites show them, and ASS's). |
+| `images/` | `cuss_wordmark.svg` (header, footer), `cuss_mark.svg` (same as `favicon.svg`), `og_img.png` (1200×630 link preview), `apps/` (the four app marks; see below). |
 
 ## Colour
 
@@ -36,6 +36,15 @@ and isn't used. To change the logo, export it again from VectorCraft.
 
 `og_img.png` was rendered with `rsvg-convert` from an SVG of the wordmark plus the tagline set in
 DejaVu Sans.
+
+## The app marks
+
+All four follow DAMMIT's mark: the letters (or waveform) in the app's colour on a near-black
+tile with 12% of that colour mixed in (`#0A0A0A` blended toward it). `dammit_mark.svg` is
+DAMMIT's own, unchanged. `fuk_mark.svg` is the outlined FUK letters from the FUK site's
+`fuk_sm.svg` in `#A855F7`, the doc's mark purple, since `#773396` is too dark on dark.
+`wtf_mark.svg` and `ass_mark.svg` are their outlined letters in `#F7772B` and `#C6F135`.
+The other sites still show the older FUK and WTF marks in their Sisters menus.
 
 ## The node graph
 

@@ -367,8 +367,6 @@ code, kbd { font-family: var(--mono); }
     box-shadow: 0 10px 28px -10px rgba(var(--c-a), .55);
 }
 .app-logo img { width: 52px; height: 52px; }
-.app.fuk .app-logo { background: var(--fuk); }
-.app.fuk .app-logo img { width: 36px; height: auto; }
 .app-name h3 { font-size: 1.5rem; line-height: 1.1; font-weight: 750; letter-spacing: -0.01em; }
 .app-name small { display: block; margin-top: .25rem; font-size: .8rem; line-height: 1.35; color: var(--c-text); }
 .app-does { margin-top: 1.4rem; font-size: 1.3rem; font-weight: 650; letter-spacing: -0.015em; color: var(--text); }
