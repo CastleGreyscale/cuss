@@ -11,3 +11,6 @@ build/
 .ruff_cache/
 
 cuss_colors.md
+
+# The share picture lives on the site, not in git
+/web/images/og_img.png
