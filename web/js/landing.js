@@ -116,10 +116,10 @@
 
         wtf:     { kind: 'app', app: 'wtf', x: 300, y: 70, name: 'WTF', sub: 'finds the footage', title: 'WTF',
                    small: 'Wrangling Toolkit for Files', site: 'https://wtf-ai.io/', siteName: 'wtf-ai.io',
-                   text: 'A sequence-aware media browser. Each image sequence is one item with its gaps, it plays from RAM through an ACES view, and it turns footage into reviews, proxies and subtitles.' },
+                   text: 'A media browser that knows a sequence is one shot, gaps and all. Search by what\'s in the picture or what was said, in 100+ languages. Play it from RAM through an ACES view, then make reviews, proxies and subtitles.' },
         fuk:     { kind: 'app', app: 'fuk', x: 490, y: 190, name: 'FUK', sub: 'makes the shots', title: 'FUK',
                    small: 'Framework for Unified Kreation', site: 'https://fuk-ai.io/', siteName: 'fuk-ai.io',
-                   text: 'Image and video generation on your GPU, saved as versioned shots with depth, normal and matte passes in multi-layer 32-bit EXR. The flagship.' },
+                   text: 'Image and video generation on your GPU, saved as versioned shots with depth, normal and matte passes in multi-layer 32-bit EXR.' },
         dammit:  { kind: 'app', app: 'dammit', x: 560, y: 305, name: 'DAMMIT', sub: 'makes the sound', title: 'DAMMIT',
                    small: 'Diffusion Audio Matching, Mixing & Indexing Toolkit', site: 'https://dammit-ai.io/', siteName: 'dammit-ai.io',
                    text: 'Splits an AI clip\'s scratch audio into sound events, finds each one in your SFX library, mixes to a loudness target and puts it back on the picture.' },
