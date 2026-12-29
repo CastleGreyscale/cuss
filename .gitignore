@@ -9,3 +9,5 @@ dist/
 build/
 .pytest_cache/
 .ruff_cache/
+
+cuss_colors.md
