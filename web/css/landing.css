@@ -307,6 +307,8 @@ code, kbd { font-family: var(--mono); }
 .section-head p a, .fine a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line-hi); text-underline-offset: 3px; }
 .section-head p a:hover, .fine a:hover { text-decoration-color: var(--text); }
 
+/* Evens out the lines above the tied last words (tieTail in landing.js). */
+main p, .ticks li > span, .roadmap li, .reqs small, .foot-brand p, .foot-base span, .sister em, .app-foot > span, .board-row > span, .graph-detail li { text-wrap: pretty; }
 .fine { font-size: .85rem; color: var(--dim); line-height: 1.6; }
 .fine code { font-size: .8rem; color: var(--muted); }
 

@@ -14,7 +14,7 @@ python3 -m http.server -d web 8080    # then open http://127.0.0.1:8080
 | `index.html` | The page. Canonical, `og:url` and `og:image` assume `https://cuss-ai.io/`. |
 | `css/header.css` | Header, nav and the **Apps** menu (the app sites' Sisters menu, with all four apps). |
 | `css/landing.css` | Everything else. Tokens are at the top, then `.fuk` / `.dammit` / `.wtf` / `.ass`, which set `--c`, `--c-text` and `--c-a` for anything that belongs to one app. |
-| `js/landing.js` | Reveal-on-scroll, the Apps menu, the install tabs and copy button, and the hero's node graph. |
+| `js/landing.js` | Reveal-on-scroll, the Apps menu, the install tabs and copy button, the hero's node graph, and `tieTail`, which keeps the last line of a text block from being one or two words. |
 | `images/` | `cuss_wordmark.svg` (header, footer), `cuss_mark.svg` (same as `favicon.svg`), `og_img.png` (1200×630 link preview), `apps/` (the four app marks; see below). |
 
 ## Colour
